@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Portfolio</title>
+
+<style>
+:root{
+  --primary:#00adb5;
+  --dark:#111;
+  --bg:#f5f7fa;
+  --card:#ffffff;
+  --radius:14px;
+}
+
+/* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+body{
+  background:var(--bg);
+  color:#333;
+  line-height:1.6;
+}
+
+/* HEADER */
+header{
+  position:sticky;
+  top:0;
+  backdrop-filter:blur(10px);
+  background:rgba(17,17,17,.85);
+  padding:1rem 2rem;
+  z-index:999;
+}
+
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+nav h2{
+  color:white;
+  letter-spacing:1px;
+}
+
+nav ul{
+  display:flex;
+  gap:2rem;
+  list-style:none;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  font-weight:500;
+  position:relative;
+}
+
+nav a::after{
+  content:"";
+  position:absolute;
+  width:0%;
+  height:2px;
+  bottom:-4px;
+  left:0;
+  background:var(--primary);
+  transition:.3s;
+}
+
+nav a:hover::after{
+  width:100%;
+}
+
+/* HERO */
+.hero{
+  display:grid;
+  place-items:center;
+  min-height:75vh;
+  text-align:center;
+  background:linear-gradient(120deg,#00adb5,#222831);
+  color:white;
+  padding:2rem;
+}
+
+.hero h1{
+  font-size:clamp(2.5rem,5vw,3.5rem);
+}
+
+.hero p{
+  margin-top:1rem;
+  max-width:550px;
+  opacity:.9;
+}
+
+/* SECTION */
+section{
+  padding:5rem 2rem;
+}
+
+.section-title{
+  text-align:center;
+  margin-bottom:3rem;
+  font-size:2.3rem;
+  position:relative;
+}
+
+.section-title::after{
+  content:"";
+  width:60px;
+  height:4px;
+  background:var(--primary);
+  display:block;
+  margin:10px auto;
+  border-radius:2px;
+}
+
+/* ABOUT */
+.about-container{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:3rem;
+  flex-wrap:wrap;
+}
+
+.about img{
+  width:220px;
+  border-radius:50%;
+  border:6px solid white;
+  box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+/* PROJECTS */
+.projects-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:2rem;
+}
+
+.card{
+  background:var(--card);
+  padding:2rem;
+  border-radius:var(--radius);
+  box-shadow:0 10px 25px rgba(0,0,0,.08);
+  transition:.35s;
+  position:relative;
+  overflow:hidden;
+}
+
+.card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(120deg,transparent,rgba(0,173,181,.2));
+  opacity:0;
+  transition:.35s;
+}
+
+.card:hover::before{
+  opacity:1;
+}
+
+.card:hover{
+  transform:translateY(-8px) scale(1.02);
+}
+
+/* SKILLS */
+.skills-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:1rem;
+  justify-content:center;
+}
+
+.skill{
+  background:white;
+  padding:.6rem 1.4rem;
+  border-radius:30px;
+  border:2px solid var(--primary);
+  font-weight:500;
+  transition:.3s;
+}
+
+.skill:hover{
+  background:var(--primary);
+  color:white;
+}
+
+/* CONTACT */
+.contact form{
+  max-width:500px;
+  margin:auto;
+  display:flex;
+  flex-direction:column;
+  gap:1.2rem;
+}
+
+input, textarea{
+  padding:.9rem;
+  border-radius:10px;
+  border:1px solid #ddd;
+  transition:.25s;
+  font-size:1rem;
+}
+
+input:focus, textarea:focus{
+  outline:none;
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px rgba(0,173,181,.15);
+}
+
+button{
+  background:linear-gradient(120deg,#00adb5,#007b83);
+  color:white;
+  border:none;
+  padding:1rem;
+  border-radius:10px;
+  font-size:1rem;
+  cursor:pointer;
+  transition:.3s;
+}
+
+button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 18px rgba(0,173,181,.25);
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:2rem;
+  background:#111;
+  color:white;
+  margin-top:2rem;
+}
+
+/* MOBILE NAV */
+@media(max-width:700px){
+  nav ul{
+    flex-direction:column;
+    gap:.8rem;
+    margin-top:1rem;
+  }
+
+  nav{
+    flex-direction:column;
+  }
+}
+
+.hero-btn{
+  display:inline-block;
+  margin-top:1.8rem;
+  background:white;
+  color:#00adb5;
+  padding:.9rem 1.6rem;
+  border-radius:30px;
+  text-decoration:none;
+  font-weight:600;
+  transition:.3s;
+}
+.hero-btn:hover{
+  background:#00adb5;
+  color:white;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <h2>MyPortfolio</h2>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <h1>Hello, I'm Alisha!</h1>
+    <p>A passionate developer creating responsive and user-friendly web experiences.</p>
+    <a href="#projects" class="hero-btn">View My Work</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+  <h2 class="section-title">About Me</h2>
+  <div class="about-container">
+    <img src="image.jpg" alt="Profile photo">
+    <p>
+      I’m a web developer who loves building clean and responsive interfaces.
+      I enjoy learning new technologies and turning ideas into reality through code.
+    </p>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <h2 class="section-title">Projects</h2>
+  <div class="projects-grid">
+
+    <article class="card">
+      <h3>InteriorSathi</h3>
+      <p>InteriorSathi is an AI powered interior designer that gives the desired themed room using simply a text description. </p>
+    </article>
+
+    <article class="card">
+      <h3>Satellite Attitude Control</h3>
+      <p>This is an RL based project that is built to control the orientation of geo-satellites in the space to point a particular area on earth. </p>
+    </article>
+
+    <!-- <article class="card">
+      <h3>Project Three</h3>
+      <p>Short description of your project.</p>
+    </article> -->
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <h2 class="section-title">Skills</h2>
+  <div class="skills-list">
+    <span class="skill">HTML</span>
+    <span class="skill">CSS</span>
+    <span class="skill">Python</span>
+    <span class="skill">AWS</span>
+    <span class="skill">Git</span>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <h2 class="section-title">Contact Me</h2>
+  <form>
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Email Address" required>
+    <textarea rows="5" placeholder="Your Message"></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+</main>
+
+<footer>
+  <p>© 2026 Your Name | All Rights Reserved</p>
+</footer>
+<script>
+const cards=document.querySelectorAll(".card");
+window.addEventListener("scroll",()=>{
+  cards.forEach(card=>{
+    const rect=card.getBoundingClientRect().top;
+    if(rect<window.innerHeight-50){
+      card.style.opacity=1;
+      card.style.transform="translateY(0)";
+    }
+  })
+})
+cards.forEach(c=>{
+  c.style.opacity=0;
+  c.style.transform="translateY(40px)";
+  c.style.transition=".6s";
+});
+</script>
+</body>
+</html>
